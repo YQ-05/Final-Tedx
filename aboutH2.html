@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is TEDx — TEDx Sunway University</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+            ROOT VARIABLES
+        ========================================= */
+        :root {
+            --ted-red: #eb0028;
+            --ted-crimson: #a3001c;
+            --bg-canvas: #070709;
+            --surface-panel: #0d0d12;
+            --surface-panel-hover: #13131a;
+            --line-border: rgba(255, 255, 255, 0.08);
+            --line-white: rgba(255, 255, 255, 0.18);
+            --text-heading: #ffffff;
+            --text-body: #d5d5dc;
+            --text-muted: #7b7b88;
+            --font-display: 'Playfair Display', serif;
+            --font-main: 'Space Grotesk', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --max-width: 1360px;
+        }
+
+        /* =========================================
+            RESET & GLOBALS
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-body);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .ambient-spotlight {
+            position: fixed;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(235, 0, 40, 0.08) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: min(var(--max-width), calc(100% - 64px));
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================
+            HEADER / NAVIGATION
+        ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 82px;
+            z-index: 1000;
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line-border);
+        }
+
+        .nav-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            color: var(--text-heading);
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+            white-space: nowrap;
+        }
+
+        .brand-logo span.red {
+            color: var(--ted-red);
+            font-weight: 800;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu > li > a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 0;
+        }
+
+        .nav-menu > li > a:hover {
+            color: var(--text-heading);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.65rem;
+            transition: transform 0.25s ease;
+        }
+
+        .dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            background: rgba(13, 13, 18, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--line-border);
+            border-top: 2px solid var(--ted-red);
+            border-radius: 0 0 6px 6px;
+            padding: 8px 0;
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            z-index: 2000;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            display: block;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 13px 18px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(235, 0, 40, 0.08);
+            color: white;
+            padding-left: 24px;
+        }
+
+        /* Right Actions Wrapper */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cta-pill {
+            background: var(--ted-red);
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: background 0.2s ease;
+            cursor: pointer;
+            white-space: nowrap;
+            border: none;
+            display: inline-block;
+        }
+
+        .cta-pill:hover {
+            background: var(--ted-crimson);
+        }
+
+        .hamburger {
+            display: none;
+            width: 42px;
+            height: 42px;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid var(--line-border);
+            border-radius: 4px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 82px;
+            left: 0;
+            width: 100%;
+            background: rgba(7, 7, 9, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line-border);
+            padding: 20px 32px 25px;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-menu.active { display: flex; }
+
+        .mobile-menu > a,
+        .mobile-dropdown-toggle {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line-border);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-dropdown { border-bottom: 1px solid var(--line-border); }
+
+        .mobile-dropdown-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .mobile-dropdown-menu {
+            display: none;
+            list-style: none;
+            padding: 0 0 8px 15px;
+        }
+
+        .mobile-dropdown.open .mobile-dropdown-menu { display: block; }
+
+        .mobile-dropdown-menu a {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 0;
+            transition: color 0.2s ease;
+        }
+
+        .mobile-dropdown-menu a:hover { color: var(--ted-red); }
+
+        .mobile-menu .mobile-cta {
+            color: white;
+            background: var(--ted-red);
+            text-align: center;
+            border: none;
+            margin-top: 10px;
+            padding: 13px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        /* =========================================
+            1. HERO SECTION
+        ========================================= */
+        .page-hero {
+            padding-top: 120px;
+            padding-bottom: 48px;
+            position: relative;
+        }
+
+        .hero-title-group h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -1.2px;
+            color: var(--text-heading);
+            max-width: 820px;
+            margin-bottom: 22px;
+        }
+
+        .hero-title-group h1 em {
+            font-style: italic;
+            color: var(--ted-red);
+            font-weight: 400;
+        }
+
+        .hero-title-group p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            line-height: 1.75;
+        }
+
+        /* =========================================
+            1B. AT A GLANCE STRIP
+        ========================================= */
+        .section-glance {
+            padding: 16px 0 44px;
+        }
+
+        .glance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line-border);
+            border-bottom: 1px solid var(--line-border);
+        }
+
+        .glance-item {
+            padding: 28px 28px 28px 0;
+        }
+
+        .glance-item + .glance-item {
+            padding-left: 28px;
+            border-left: 1px solid var(--line-border);
+        }
+
+        .glance-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ted-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .glance-item h2 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .glance-item p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* =========================================
+            2. FAQ ACCORDION STACK
+        ========================================= */
+        .section-faq {
+            padding: 20px 0 110px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--line-border);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line-border);
+            transition: background 0.2s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 28px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: grid;
+            grid-template-columns: 80px 1fr 40px;
+            align-items: center;
+            text-align: left;
+            gap: 20px;
+        }
+
+        .faq-idx {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ted-red);
+            font-weight: 700;
+        }
+
+        .faq-question {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1.3;
+            transition: color 0.2s ease;
+        }
+
+        .faq-item.open .faq-question {
+            color: var(--ted-red);
+        }
+
+        .faq-toggle-icon {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.25s ease, color 0.2s ease;
+        }
+
+        .faq-item.open .faq-toggle-icon {
+            transform: rotate(45deg);
+            color: var(--ted-red);
+        }
+
+        .faq-answer-wrap {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-item.open .faq-answer-wrap {
+            max-height: 500px;
+        }
+
+        .faq-answer {
+            padding-left: 100px;
+            padding-bottom: 28px;
+            padding-right: 40px;
+            color: var(--text-body);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 820px;
+        }
+
+        /* =========================================
+            3. FAST QUERY STRIP (DIRECTIVE)
+        ========================================= */
+        .faq-direct-strip {
+            margin-top: 60px;
+            padding: 34px 40px;
+            background: var(--surface-panel);
+            border: 1px solid var(--line-border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .strip-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+
+        .strip-text h4 em {
+            color: var(--ted-red);
+            font-style: italic;
+        }
+
+        .strip-text p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .strip-actions {
+            display: flex;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .strip-btn-primary {
+            background: var(--ted-red);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+
+        .strip-btn-primary:hover {
+            background: var(--ted-crimson);
+        }
+
+        /* =========================================
+            FOOTER
+        ========================================= */
+        footer {
+            padding: 80px 0 40px;
+            background: #040406;
+            border-top: 1px solid var(--line-border);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            gap: 36px;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-main);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        .footer-logo span {
+            color: var(--ted-red);
+        }
+
+        .footer-brand-desc {
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 280px;
+        }
+
+        .footer-col h5 {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-heading);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            transition: color 0.2s ease, padding-left 0.2s ease;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--ted-red);
+            padding-left: 4px;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 4px;
+        }
+
+        .footer-socials a {
+            display: inline-block;
+            line-height: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .footer-socials a:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-socials img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-sub {
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* =========================================
+            CONTACT MODAL POPUP (OVERLAY)
+        ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--surface-panel);
+            border: 1px solid var(--line-border);
+            border-top: 3px solid var(--ted-red);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 8px;
+            padding: 36px 32px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            transform: translateY(15px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-backdrop.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--text-heading);
+        }
+
+        .modal-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--text-heading);
+            margin-bottom: 6px;
+        }
+
+        .modal-card h3 em {
+            font-style: italic;
+            color: var(--ted-red);
+        }
+
+        .modal-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .modal-input {
+            background: #070709;
+            border: 1px solid var(--line-border);
+            color: var(--text-heading);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            padding: 13px 16px;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            width: 100%;
+        }
+
+        .modal-input:focus {
+            border-color: var(--ted-red);
+        }
+
+        .modal-submit-btn {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* =========================================
+            RESPONSIVE BREAKPOINTS
+        ========================================= */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 36px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu,
+            .nav-actions .cta-pill {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .glance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .glance-item,
+            .glance-item + .glance-item {
+                padding: 22px 0;
+                border-left: none;
+                border-top: 1px solid var(--line-border);
+            }
+
+            .glance-item:first-child {
+                border-top: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .faq-trigger {
+                grid-template-columns: 50px 1fr 30px;
+                gap: 12px;
+            }
+
+            .faq-question {
+                font-size: 1.2rem;
+            }
+
+            .faq-answer {
+                padding-left: 62px;
+                padding-right: 10px;
+                font-size: 0.95rem;
+            }
+
+            .faq-direct-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 28px 24px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: calc(100% - 36px);
+            }
+
+            header {
+                height: 72px;
+            }
+
+            .brand-logo {
+                font-size: 1.25rem;
+            }
+
+            .mobile-menu {
+                top: 72px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .page-hero {
+                padding-top: 104px;
+                padding-bottom: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-sub {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand-logo {
+                font-size: 1.1rem;
+            }
+
+            .hamburger {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        /* Forms */
+        .modal-card { max-height: calc(100vh - 40px); overflow-y: auto; }
+        textarea.modal-input { resize: vertical; min-height: 96px; }
+        .form-status:empty { display: none; }
+        .modal-card .form-status, .form-status { margin: 16px 0 0; font-size: 0.92rem; line-height: 1.5; }
+
+        /* Red glow at the top of the page */
+        .hero-title-group p { color: var(--text-body); }
+        .page-hero {
+            background: radial-gradient(circle at 88% 30%, rgba(235, 0, 40, 0.18) 0%, transparent 55%);
+            border-bottom: 1px solid var(--line-border);
+            padding-bottom: 72px;
+        }
+        .page-hero + section { padding-top: 64px; }
+        @media (max-width: 650px) {
+            .page-hero { padding-bottom: 48px; }
+            .page-hero + section { padding-top: 48px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient Spotlight -->
+    <div class="ambient-spotlight" id="spotlight"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <span class="red">TEDx</span>SunwayUniversity
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="index.html#about">
+                        About
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="aboutH1.html">Our Mission</a></li>
+                        <li><a href="aboutH2.html">What is TEDx</a></li>
+                        <li><a href="aboutH3.html">Organizing Team</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#upcoming">
+                        Upcoming Event
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="upcomingH4.html">Event Overview</a></li>
+                        <li><a href="upcomingH6.html">Getting Here &amp; Parking</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#agenda">
+                        Past Events
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="pastH7.html">2026 Highlights</a></li>
+                        <li><a href="pastH8.html">2025 Highlights</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Right Actions Wrapper -->
+            <div class="nav-actions">
+                <a href="#contact" class="cta-pill open-contact-modal">Contact</a>
+
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html">Home</a>
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle" type="button">
+                    <span>About</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="aboutH1.html">Our Mission</a></li>
+                    <li><a href="aboutH2.html">What is TEDx</a></li>
+                    <li><a href="aboutH3.html">Organizing Team</a></li>
+                </ul>
+            </div>
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle" type="button">
+                    <span>Upcoming Event</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="upcomingH4.html">Event Overview</a></li>
+                    <li><a href="upcomingH6.html">Getting Here &amp; Parking</a></li>
+                </ul>
+            </div>
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle" type="button">
+                    <span>Past Events</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="pastH7.html">2026 Highlights</a></li>
+                    <li><a href="pastH8.html">2025 Highlights</a></li>
+                </ul>
+            </div>
+
+            <a href="#contact" class="mobile-cta open-contact-modal">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="hero-title-group">
+                    <h1>
+                        What is <em>TEDx?</em>
+                    </h1>
+                    <p>
+                        In the spirit of ideas worth spreading, TEDx is a program of local, self-organized events that bring people together to share a TED-like experience at Sunway University.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1B. At a Glance Strip -->
+        <section class="section-glance">
+            <div class="container">
+                <div class="glance-grid">
+                    <div class="glance-item">
+                        <span class="glance-kicker">01 // License</span>
+                        <h2>Independently Organized</h2>
+                        <p>Operated by a student committee under a TEDx license, following TED’s format and editorial guidelines.</p>
+                    </div>
+                    <div class="glance-item">
+                        <span class="glance-kicker">02 // Format</span>
+                        <h2>Short, Curated Talks</h2>
+                        <p>Focused talks (up to 18 minutes each) paired with breaks and campus conversation around a single theme.</p>
+                    </div>
+                    <div class="glance-item">
+                        <span class="glance-kicker">03 // Status</span>
+                        <h2>2027 Edition TBA</h2>
+                        <p>Dates, venue rooms, speaker calls, and registration details will be announced once confirmed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FAQ Accordion Stack -->
+        <section class="section-faq">
+            <div class="container">
+
+                <!-- Clean Accordion List -->
+                <div class="faq-list">
+
+                    <!-- Item 01 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">01 //</span>
+                            <span class="faq-question">What does the “x” in TEDx mean?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                The “x” stands for an independently organized TED event, operating under a license granted by TED and following TED’s format and editorial guidelines.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 02 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">02 //</span>
+                            <span class="faq-question">How is TEDxSunwayUniversity run?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Our chapter is organized by a student committee at Sunway University, coordinating curation, operations, creative direction, and digital communications for the campus community.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 03 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">03 //</span>
+                            <span class="faq-question">What happens on event day?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Attendees experience a curated program of short talks (up to 18 minutes each) and intermissions centered on one theme. Exact run-of-show times and venue details for the 2027 edition are TBA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 04 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">04 //</span>
+                            <span class="faq-question">How do registration, seating, and accessibility work?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Registration windows, ticket tiers (if any), and seating or accessibility notes will be announced once the 2027 venue is confirmed.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 05 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">05 //</span>
+                            <span class="faq-question">Who can speak on the TEDxSunwayUniversity stage?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Speakers are selected through curation for original ideas and clear storytelling. Open call timelines and speaker announcements for the upcoming edition will be shared on our channels.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 06 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">06 //</span>
+                            <span class="faq-question">Is TEDxSunwayUniversity affiliated with TED’s main conference?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                No—TEDx events are independent local gatherings licensed by TED, rather than part of TED’s flagship conferences.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 07 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">07 //</span>
+                            <span class="faq-question">Can students or clubs volunteer with the organizing team?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Recruitment and event-day volunteer calls open periodically depending on committee needs. Check our social channels or submit an inquiry if you’d like to be notified.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 08 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">08 //</span>
+                            <span class="faq-question">How do partnerships, sponsorships, or campus collaborations work?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Any partnerships must align with TEDx guidelines and campus policies. Reach out through the contact form so the committee can review what’s possible for the current cycle.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 09 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">09 //</span>
+                            <span class="faq-question">Will talks be recorded and published online?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Recording and release schedules depend on production permissions and TEDx review processes. Past highlights and updates are shared via our official links.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 10 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger" type="button">
+                            <span class="faq-idx">10 //</span>
+                            <span class="faq-question">Where can I follow announcements and updates?</span>
+                            <span class="faq-toggle-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <p class="faq-answer">
+                                Follow our official Instagram and LinkedIn pages for theme reveals, speaker updates, and registration links.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Direct Inquiries Strip -->
+                <div class="faq-direct-strip">
+                    <div class="strip-text">
+                        <h4>Have a Question? <em>Submit an Inquiry.</em></h4>
+                        <p>Can’t find what you’re looking for? Reach out to our team directly and we’ll get back to you.</p>
+                    </div>
+                    <div class="strip-actions">
+                        <a href="#contact" class="strip-btn-primary open-contact-modal">Submit Inquiry →</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="register">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Location -->
+                <div class="footer-brand-col">
+                    <div class="footer-logo">
+                        <span>TEDx</span>SunwayUniversity
+                    </div>
+                    <p class="footer-brand-desc">
+                        Sunway University, Bandar Sunway, Malaysia
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://www.instagram.com/tedxsunwayuniversity/" target="_blank" rel="noopener noreferrer">
+                            <img src="insta.png" alt="Instagram">
+                        </a>
+                        <a href="https://www.linkedin.com/company/tedxsunwayuniversity/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+                            <img src="linkedin.png" alt="LinkedIn">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Navigation Links -->
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#upcoming">Upcoming Event</a></li>
+                        <li><a href="index.html#agenda">Past Events</a></li>
+                        <li><a href="#contact" class="open-contact-modal">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: About Links -->
+                <div class="footer-col">
+                    <h5>About</h5>
+                    <ul>
+                        <li><a href="aboutH1.html">Our Mission</a></li>
+                        <li><a href="aboutH2.html">What is TEDx</a></li>
+                        <li><a href="aboutH3.html">Organizing Team</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Upcoming Event Links -->
+                <div class="footer-col">
+                    <h5>Upcoming Event</h5>
+                    <ul>
+                        <li><a href="upcomingH4.html">Event Overview</a></li>
+                        <li><a href="upcomingH6.html">Getting Here &amp; Parking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Past Events Links -->
+                <div class="footer-col">
+                    <h5>Past Events</h5>
+                    <ul>
+                        <li><a href="pastH7.html">2026 Highlights</a></li>
+                        <li><a href="pastH8.html">2025 Highlights</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-sub">
+                <span>&copy; 2027 TEDx Sunway University. This independent TEDx event is operated under license from TED.</span>
+                <span>Sunway University • Bandar Sunway</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeContactBtn" aria-label="Close modal">&times;</button>
+            <h3>Get in <em>Touch.</em></h3>
+            <p>Have a question about TEDxSunwayUniversity or our upcoming edition? Send us a message and we'll reply by email.</p>
+
+            <form id="contactForm" data-subject="New website message" data-thanks="Thanks! Your message has been sent.">
+                <div class="form-group">
+                    <label for="contactName">Name</label>
+                    <input id="contactName" name="name" class="modal-input" required type="text" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email Address</label>
+                    <input id="contactEmail" name="email" class="modal-input" required type="email" autocomplete="email" placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" class="modal-input" rows="4" required ></textarea>
+                </div>
+                <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display: none;">
+                <button type="submit" class="cta-pill modal-submit-btn">Send Message →</button>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Ambient Spotlight
+        const spotlight = document.getElementById("spotlight");
+        window.addEventListener("mousemove", (e) => {
+            spotlight.style.left = e.clientX + "px";
+            spotlight.style.top = e.clientY + "px";
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            mobileMenu.classList.toggle("active");
+            const isOpen = hamburger.classList.contains("active");
+            hamburger.setAttribute("aria-expanded", isOpen);
+        });
+
+        const mobileDropdowns = document.querySelectorAll(".mobile-dropdown");
+        mobileDropdowns.forEach((dropdown) => {
+            const toggle = dropdown.querySelector(".mobile-dropdown-toggle");
+            toggle.addEventListener("click", () => {
+                mobileDropdowns.forEach((other) => {
+                    if (other !== dropdown) other.classList.remove("open");
+                });
+                dropdown.classList.toggle("open");
+            });
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll("a");
+        mobileLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                mobileMenu.classList.remove("active");
+                hamburger.setAttribute("aria-expanded", "false");
+                mobileDropdowns.forEach((d) => d.classList.remove("open"));
+            });
+        });
+
+        // Close on click outside
+        document.addEventListener("click", (event) => {
+            const insideMenu = mobileMenu.contains(event.target);
+            const insideHamburger = hamburger.contains(event.target);
+            if (!insideMenu && !insideHamburger && mobileMenu.classList.contains("active")) {
+                hamburger.classList.remove("active");
+                mobileMenu.classList.remove("active");
+                hamburger.setAttribute("aria-expanded", "false");
+                mobileDropdowns.forEach((d) => d.classList.remove("open"));
+            }
+        });
+
+        // Auto-close when resized to desktop view
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 1024) {
+                hamburger.classList.remove("active");
+                mobileMenu.classList.remove("active");
+                hamburger.setAttribute("aria-expanded", "false");
+                mobileDropdowns.forEach((d) => d.classList.remove("open"));
+            }
+        });
+
+        // FAQ Accordion Toggle
+        const faqItems = document.querySelectorAll(".faq-item");
+        faqItems.forEach((item) => {
+            const trigger = item.querySelector(".faq-trigger");
+            trigger.addEventListener("click", () => {
+                const isOpen = item.classList.contains("open");
+                faqItems.forEach((other) => other.classList.remove("open"));
+                if (!isOpen) item.classList.add("open");
+            });
+        });
+
+        // Contact Modal Logic
+        const contactModal = document.getElementById("contactModal");
+        const closeContactBtn = document.getElementById("closeContactBtn");
+        const contactTriggers = document.querySelectorAll(".open-contact-modal");
+
+        function openModal(e) {
+            if (e) e.preventDefault();
+            contactModal.classList.add("active");
+            contactModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            document.getElementById("contactName").focus();
+        }
+
+        function closeModal() {
+            contactModal.classList.remove("active");
+            contactModal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        contactTriggers.forEach((btn) => btn.addEventListener("click", openModal));
+        closeContactBtn.addEventListener("click", closeModal);
+
+        contactModal.addEventListener("click", (e) => {
+            if (e.target === contactModal) closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && contactModal.classList.contains("active")) {
+                closeModal();
+            }
+        });
+
+    </script>
+    <script src="forms.js"></script>
+</body>
+</html>
